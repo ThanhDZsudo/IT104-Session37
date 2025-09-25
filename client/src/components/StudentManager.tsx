@@ -48,7 +48,7 @@ export default function StudentManager() {
 
     if (!studentName.trim()) newErrors.studentName = "Tên sinh viên không được phép để trống";
     if (!studentAge) newErrors.studentAge = "Tuổi sinh viên không được bỏ trống";
-    else if (Number(studentAge) < 0) newErrors.studentAge = "Tuổi sinh viên không được nhỏ hơn 0";
+    else if (Number(studentAge) <= 0) newErrors.studentAge = "Tuổi sinh viên không được nhỏ hơn 0";
     if (!studentGrade.trim()) newErrors.studentGrade = "Tên lớp học không được để trống";
 
     const duplicate = students.some(
@@ -361,3 +361,4 @@ export default function StudentManager() {
     </div>
   );
 }
+
