@@ -9,7 +9,7 @@ export default function StudentManager() {
   const { students, status } = useSelector((state: RootState) => state.students);
 
   const [studentName, setStudentName] = useState("");
-  const [studentAge, setStudentAge] = useState<number | "">("");
+  const [studentAge, setStudentAge] = useState("");
   const [studentGrade, setStudentGrade] = useState("");
   const [errors, setErrors] = useState<{ studentName?: string; studentAge?: string; studentGrade?: string }>({});
   const [editStudentId, setEditStudentId] = useState<number | null>(null);
@@ -47,8 +47,8 @@ export default function StudentManager() {
     const newErrors: { studentName?: string; studentAge?: string; studentGrade?: string } = {};
 
     if (!studentName.trim()) newErrors.studentName = "Tên sinh viên không được phép để trống";
-    if (studentAge === "") newErrors.studentAge = "Tuổi sinh viên không được bỏ trống";
-    if (studentAge < 0) newErrors.studentAge = "Tuổi sinh viên không được nhỏ hơn 0";
+    if (!studentAge) newErrors.studentAge = "Tuổi sinh viên không được bỏ trống";
+    else if (Number(studentAge) < 0) newErrors.studentAge = "Tuổi sinh viên không được nhỏ hơn 0";
     if (!studentGrade.trim()) newErrors.studentGrade = "Tên lớp học không được để trống";
 
     const duplicate = students.some(
@@ -87,7 +87,7 @@ export default function StudentManager() {
 
   const handleEditClick = (student: Student) => {
     setStudentName(student.studentName);
-    setStudentAge(student.studentAge);
+    setStudentAge(String(student.studentAge));
     setStudentGrade(student.studentGrade);
     setEditStudentId(student.id);
     openModal();
@@ -317,7 +317,7 @@ export default function StudentManager() {
                 type="number"
                 className={`form-control ${errors.studentAge ? "is-invalid" : ""}`}
                 value={studentAge}
-                onChange={(e) => setStudentAge(Number(e.target.value))}
+                onChange={(e) => setStudentAge(e.target.value)}
                 style={{ color: errors.studentAge ? "#d32f2f" : "inherit" }}
                 placeholder={errors.studentAge || ""}
               />
