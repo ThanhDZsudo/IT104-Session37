@@ -8,6 +8,7 @@ export const fetchStudentsApi = async (): Promise<Student[]> => {
   return res.data;
 };
 
+
 export const addStudentApi = async (task: Omit<Student, "id">): Promise<Student> => {
   const res = await axios.post<Student>(API_URL, task);
   return res.data;

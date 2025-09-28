@@ -4,3 +4,4 @@ export interface Student {
   studentAge: number;
   studentGrade: string;
 }
+

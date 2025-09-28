@@ -6,6 +6,7 @@ export const fetchStudents = createAsyncThunk<Student[]>("students/fetchStudents
   return fetchStudentsApi();
 });
 
+
 export const addStudent = createAsyncThunk<Student, Omit<Student, "id">>(
   "students/addStudent",
   async (student) => {
